@@ -1,9 +1,10 @@
 import {forwardRef,useEffect,useImperativeHandle,useLayoutEffect,useRef} from 'react';
 import {descriptionToHtml} from './description-document';
 import {editorDescription,pastedDescription} from './description-clipboard';
+import {validTaskLink} from './task-description';
 
 export type DescriptionVisualHandle={command:(name:string,value?:string)=>void;insertChecklist:()=>void;insertTable:()=>void};
-const DescriptionVisualEditor=forwardRef<DescriptionVisualHandle,{value:string;onChange:(value:string)=>void}>(function DescriptionVisualEditor({value,onChange},ref){
+const DescriptionVisualEditor=forwardRef<DescriptionVisualHandle,{value:string;onChange:(value:string)=>void;ariaLabel?:string}>(function DescriptionVisualEditor({value,onChange,ariaLabel='Descrição da tarefa'},ref){
  const editor=useRef<HTMLDivElement>(null),range=useRef<Range|null>(null),initial=useRef(descriptionToHtml(value,true)),change=useRef(onChange);
  change.current=onChange;
  // O DOM editável é gerenciado pelo navegador; React não deve restaurar o HTML
@@ -40,6 +41,6 @@ const DescriptionVisualEditor=forwardRef<DescriptionVisualHandle,{value:string;o
    if(cell&&table){const cells=[...table.querySelectorAll('td,th')],index=cells.indexOf(cell),next=cells[index+(event.shiftKey?-1:1)];if(next){event.preventDefault();const target=document.createRange();target.selectNodeContents(next);target.collapse(true);selection?.removeAllRanges();selection?.addRange(target);remember()}}
   }
  };
- return <div ref={editor} className="taskRichEditor descriptionDocument" role="textbox" aria-label="Descrição da tarefa" aria-multiline="true" contentEditable suppressContentEditableWarning data-placeholder="Escreva ou cole seu briefing. Tabelas, títulos e listas mantêm a estrutura." onInput={update} onPaste={paste} onMouseUp={remember} onKeyUp={remember} onBlur={remember} onKeyDown={keyDown} onClick={event=>{const input=event.target as HTMLInputElement;if(input.type==='checkbox'){if(input.checked)input.setAttribute('checked','');else input.removeAttribute('checked');input.closest('.descriptionChecklistItem')?.classList.toggle('checked',input.checked);update()}if((event.target as Element).closest('a'))event.preventDefault()}}/>;
+ return <div ref={editor} className="taskRichEditor descriptionDocument" role="textbox" aria-label={ariaLabel} aria-multiline="true" contentEditable suppressContentEditableWarning data-placeholder="Escreva ou cole seu briefing. Tabelas, títulos e listas mantêm a estrutura." onInput={update} onPaste={paste} onMouseUp={remember} onKeyUp={remember} onBlur={remember} onKeyDown={keyDown} onClick={event=>{const input=event.target as HTMLInputElement;if(input.type==='checkbox'){if(input.checked)input.setAttribute('checked','');else input.removeAttribute('checked');input.closest('.descriptionChecklistItem')?.classList.toggle('checked',input.checked);update()}const anchor=(event.target as Element).closest('a');if(anchor){event.preventDefault();if((event.ctrlKey||event.metaKey)&&validTaskLink(anchor.href))window.open(anchor.href,'_blank','noopener,noreferrer')}}}/>;
 });
 export default DescriptionVisualEditor;

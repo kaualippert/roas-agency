@@ -3,7 +3,7 @@ import {getIdToken} from './firebase';
 const apiUrl=(import.meta.env.VITE_API_URL||(import.meta.env.PROD?'/api':'http://127.0.0.1:3333/api')).replace(/\/$/,'');
 
 async function authenticatedHeaders(){
- const token=await getIdToken();
+ const token=import.meta.env.VITE_E2E==='true'?'e2e-token':await getIdToken();
  if(!token)throw new Error('Sessão não autenticada.');
  return {authorization:`Bearer ${token}`};
 }
@@ -14,6 +14,14 @@ export async function uploadClientFile(clientId:string,file:File){
  const body=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(body.error||'Não foi possível importar o arquivo.');
  return body as {fileId:string;name:string;mimeType:string;size:number};
+}
+
+export async function loadClientFile(fileId:string,signal?:AbortSignal){
+ const response=await fetch(`${apiUrl}/files/${encodeURIComponent(fileId)}`,{headers:await authenticatedHeaders(),signal});
+ if(!response.ok)throw new Error('Não foi possível carregar a imagem.');
+ const blob=await response.blob();
+ if(!['image/jpeg','image/png','image/webp'].includes(blob.type))throw new Error('Formato de imagem não permitido.');
+ return blob;
 }
 
 export async function openClientFile(fileId:string,download=false){

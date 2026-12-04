@@ -1,5 +1,6 @@
 import {clipboardPlainDescription} from './description-document';
 import {validTaskLink} from './task-description';
+import {DOC_IMAGE_ID} from './doc-images';
 
 const skipped=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','MATH','IMG','VIDEO','AUDIO','META','LINK','TEMPLATE','FORM','BUTTON']);
 const wrapped=(content:string,marker:string)=>content.startsWith(marker)&&content.endsWith(marker)?content:`${marker}${content}${marker}`;
@@ -13,6 +14,7 @@ function serialize(node:Node,inCell=false):string{
  if(node.nodeType===Node.TEXT_NODE)return (node.textContent||'').replace(/\u00a0/g,' ');
  if(node.nodeType!==Node.ELEMENT_NODE)return '';
  const element=node as HTMLElement,tag=element.tagName;
+ if(tag==='IMG'&&DOC_IMAGE_ID.test(element.dataset.docImage||''))return `![${(element.getAttribute('alt')||'Imagem').replace(/[\[\]\n]/g,' ')}](roas-file:${element.dataset.docImage})`;
  if(skipped.has(tag))return '';
  if(tag==='INPUT')return '';
  if(tag==='TABLE'){
@@ -31,6 +33,7 @@ function serialize(node:Node,inCell=false):string{
  if(!content.trim()&&!['P','DIV','TD','TH'].includes(tag))return '';
  if(tag==='B'||tag==='STRONG')return wrapped(content,'**');
  if(tag==='I'||tag==='EM')return wrapped(content,'_');
+ if(tag==='U')return `[u]${content}[/u]`;
  if(['S','STRIKE','DEL'].includes(tag))return wrapped(content,'~~');
  if(tag==='CODE')return `\`${content}\``;
  if(tag==='A'){const href=element.getAttribute('href')||'';return validTaskLink(href)?`[${content}](${href})`:content}

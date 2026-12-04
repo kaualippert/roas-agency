@@ -6,6 +6,10 @@ export function descriptionInlineHtml(text:string,depth=0):string{
  let html='',index=0;
  while(index<text.length){
   const source=text.slice(index);
+  const image=source.match(/^!\[([^\]\n]*)\]\(roas-file:([a-zA-Z0-9_-]{1,128})\)/);
+  if(image){html+=`<img data-doc-image="${image[2]}" alt="${escape(image[1])}" width="320" loading="lazy">`;index+=image[0].length;continue}
+  const underline=source.match(/^\[u\]([\s\S]*?)\[\/u\]/);
+  if(underline){html+=`<u>${descriptionInlineHtml(underline[1],depth+1)}</u>`;index+=underline[0].length;continue}
   if(source.startsWith('\\')&&source.length>1){html+=escape(source[1]);index+=2;continue}
   if(source.startsWith('<br>')){html+='<br>';index+=4;continue}
   const code=source.match(/^`([^`\n]+)`/);

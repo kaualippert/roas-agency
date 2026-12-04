@@ -38,3 +38,11 @@ test('listas aninhadas mantêm a hierarquia e descrições vazias continuam vazi
  assert.match(html,/<li>Campanha<ul><li>Público<\/li><li>Criativos<\/li><\/ul><\/li>/);
  assert.equal(descriptionToHtml(''),'');
 });
+test('imagens usam apenas identificadores internos e sublinhado mantém escape seguro',()=>{
+ const html=descriptionToHtml('![Referência](roas-file:doc_image-123) [u]Texto **importante**[/u]');
+ assert.match(html,/<img data-doc-image="doc_image-123"/);
+ assert.match(html,/<u>Texto <strong>importante<\/strong><\/u>/);
+ assert.equal(html.includes('src='),false);
+ assert.equal(descriptionToHtml('![imagem](javascript:alert(1)) ![imagem](data:image/svg+xml;base64,abc)').includes('<img'),false);
+ assert.equal(descriptionToHtml('![x](roas-file:x"onerror="alert)').includes('<img'),false);
+});
