@@ -115,7 +115,7 @@ test('menu mobile abre, navega e fecha sem estourar a largura da página',async(
  await page.goto('/dashboard');
  const sidebar=page.locator('#app-sidebar');
  await expect(sidebar).toHaveClass(/closed/);
- await page.getByRole('button',{name:'Abrir menu'}).click();
+ await page.getByRole('button',{name:'Abrir menu',exact:true}).click();
  await expect(sidebar).toHaveClass(/open/);
  await sidebar.getByText('Tarefas').click();
  await expect(page).toHaveURL(/\/tasks$/);
@@ -150,8 +150,14 @@ test('pipeline do CRM usa navegação horizontal e ações acessíveis no telefo
  await expect(page.getByText('Pipeline comercial',{exact:true})).toBeVisible();
  const pipeline=page.locator('.crmColumns');
  await expect(pipeline).toBeVisible();
- await expect(page.locator('[data-lead-id="lead-active"] select')).toBeVisible();
- await page.getByRole('button',{name:/Reunião/}).click();
+ await expect(pipeline).toHaveCSS('overflow-x','auto');
+ await expect.poll(()=>pipeline.evaluate(node=>node.scrollWidth>node.clientWidth)).toBe(true);
+ await pipeline.getByRole('button',{name:'Lead Academia Horizonte',exact:true}).click();
+ const edit=page.getByRole('dialog',{name:'Editar oportunidade'});
+ await edit.getByRole('combobox',{name:'Etapa',exact:true}).selectOption('Reunião');
+ await edit.getByRole('button',{name:'Salvar alterações',exact:true}).click();
+ await expect(edit).toBeHidden();
+ await expect(pipeline.locator('[data-crm-stage="Reunião"] [data-lead-id="lead-active"]')).toBeVisible();
  const bodyOverflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
  expect(bodyOverflow).toBeLessThanOrEqual(1);
  await page.getByRole('button',{name:'Novo lead'}).click();

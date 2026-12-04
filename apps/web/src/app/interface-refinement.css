@@ -1,0 +1,107 @@
+/* Shared polish for the authenticated workspace. Theme colors stay owned by the theme. */
+.app{
+ --ui-focus-color:color-mix(in srgb,var(--purple) 72%,var(--ds-text));
+ --ui-control-radius:10px;
+ --ui-panel-radius:14px;
+ --ui-text-secondary:var(--ds-text-secondary);
+}
+.app .skipToAppContent{
+ position:fixed;z-index:1000;top:12px;left:12px;translate:0 -200%;
+ padding:10px 14px;border-radius:var(--ui-control-radius);background:var(--card);color:var(--text);
+ font-weight:700;box-shadow:var(--ds-shadow-md);
+}
+.app .skipToAppContent:focus{translate:0 0}
+.appContent{min-width:0;scroll-margin-block-start:90px}
+.appContent:focus-visible{outline:none}
+.app :is(button,a,input,select,textarea,summary,[role="button"],[contenteditable="true"]):focus-visible{
+ outline:2px solid var(--ui-focus-color);outline-offset:2px;
+}
+.app .navGroup a:focus-visible{outline-color:color-mix(in srgb,var(--purple) 40%,white)}
+html[data-theme="light"] .app .navGroup a:focus-visible{outline-color:var(--ui-focus-color)}
+.app :is(.form,.loginBox) :is(input,textarea,select):focus-visible{outline-offset:1px}
+.app .compactFiltersSearch input:focus-visible{outline:none}
+
+.shell>header.appHeader{
+ gap:12px;padding-inline:var(--page-gutter);border-bottom-color:var(--ds-border);
+}
+.appHeader>.appMenuToggle{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ width:38px;height:38px;padding:0;margin:0;border:1px solid transparent;border-radius:var(--ui-control-radius);
+}
+.appHeader>.appMenuToggle svg{width:19px;height:19px}
+.appHeader .headTitle{min-width:0;overflow:hidden}
+.appHeader .headTitle :is(h1,p){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appHeader .headTitle h1{font-size:clamp(19px,1.7vw,26px);line-height:1.17}
+.appHeader .headTitle p{margin:3px 0 0;color:var(--ui-text-secondary);font-size:12px;line-height:1.35}
+.appHeaderSection{display:block;margin-bottom:3px;color:var(--muted);font-size:9px;font-weight:750;letter-spacing:.085em}
+.appHeader .profile{max-width:230px}
+.appHeader .profile>div:not(.userAvatar){min-width:0}
+.appHeader .profile>div:not(.userAvatar) :is(b,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appHeader .profile>svg,.appHeader .profile .userAvatar{flex:none}
+.appHeader .profileMenuIdentity{overflow-wrap:anywhere}
+.appHeader .profileMenu :is([role="menuitem"]):focus-visible{outline-offset:-2px;background:color-mix(in srgb,var(--purple) 10%,var(--card))}
+.appHeader>.notification>i{min-width:16px;width:auto;padding-inline:3px;font-variant-numeric:tabular-nums}
+
+.sidebar .sideTop{align-items:center;margin-bottom:8px}
+.sidebar .navGroup>span{margin-bottom:5px;letter-spacing:.075em;font-weight:650}
+.sidebar.open .navGroup>a{gap:10px;min-height:42px}
+.sidebar .navGroup>a>svg{flex:none}
+.sidebar .navGroup>a>em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar .navGroup>a.active{font-weight:700}
+.sidebar .sidebarClose{display:grid;place-items:center;flex:none;margin-left:auto;color:inherit}
+.sidebar .sidebarClose:hover{color:inherit;background:color-mix(in srgb,currentColor 10%,transparent)}
+.sidebar nav{overscroll-behavior-y:contain}
+
+.appContent .card{border-radius:var(--ui-panel-radius)}
+.appContent :is(.tasksPageTop,.projectsTop,.clientsTop,.financialOpsIntro,.reportsHeader,.teamPageHeader,.crmPageTitle,.onboardingIntro,.editorialHero)>div:first-child{min-width:0}
+.appContent :is(.tasksPageTop,.projectsTop,.clientsTop,.financialOpsIntro,.reportsHeader,.teamPageHeader,.crmPageTitle,.onboardingIntro,.editorialHero) h2{text-wrap:balance}
+.appContent :is(.tasksPageTop,.projectsTop,.clientsTop,.financialOpsIntro,.reportsHeader,.teamPageHeader,.crmPageTitle,.onboardingIntro,.editorialHero) p{color:var(--ui-text-secondary);max-width:68ch}
+.appContent :is(.dashboardKpis,.crmKpis,.tasksStats,.projectStats,.clientStats,.financeStats,.financialOpsStats,.reportStats,.teamStats,.onboardingStats)>article{min-width:0}
+.appContent :is(.dashboardKpis,.crmKpis,.tasksStats,.projectStats,.clientStats,.financeStats,.financialOpsStats,.reportStats,.teamStats,.onboardingStats)>article:hover{transform:none}
+
+.app :is(.tableWrap,.reportTable,.editorialTableWrap){scrollbar-width:thin;scrollbar-color:var(--ds-border-strong) transparent;overscroll-behavior-inline:contain}
+.app .tableWrap :is(table,thead) th{color:var(--ui-text-secondary);font-size:11px;line-height:1.45}
+.app .tableWrap td{line-height:1.45}
+.app .tableWrap tbody tr:focus-within{background-color:color-mix(in srgb,var(--purple) 6%,var(--card))}
+.app .empty{color:var(--ui-text-secondary)}
+.app .empty svg{width:34px;height:34px;padding:6px;border-radius:10px;background:color-mix(in srgb,var(--purple) 10%,var(--card));color:var(--ui-focus-color)}
+.app .empty b{color:var(--text)}
+.app .empty span{max-width:52ch}
+
+.app .modal{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--ds-border-strong) transparent}
+.app .modal>.modalHead{gap:12px;border-bottom-color:var(--ds-border)}
+.app .modal>.modalHead h2{line-height:1.24;overflow-wrap:anywhere}
+.app .modal>.modalHead>.iconBtn{flex:none}
+.app .form label{line-height:1.4}
+.app .form :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+.app .form :is(input,select,textarea):not([type="checkbox"],[type="radio"],[type="range"],[type="color"],[type="file"]){scroll-margin-block:78px 92px}
+.app .form :is(input[type="checkbox"],input[type="radio"]){accent-color:var(--purple)}
+.app .formActions>:is(button,a){white-space:normal;line-height:1.2}
+
+@media(max-width:800px){
+ body.mobileNavOpen{touch-action:auto}
+ .shell>header.appHeader{gap:4px;padding-inline:10px}
+ .appHeader .headTitle h1{font-size:17px}
+ .appHeaderSection{display:none}
+ .app .sidebar.open .sideTop{gap:8px}
+ .app .sidebar.open .sideTop .logo{flex:1}
+ .app .sidebar.open nav{touch-action:pan-y}
+ .app .sidebar.open .navGroup>a{min-height:46px}
+ .appContent{scroll-margin-block-start:calc(70px + env(safe-area-inset-top))}
+}
+@media(max-width:480px){
+ .app .tableWrap :is(table,thead) th{font-size:10px}
+ .app .empty{padding:28px 14px}
+ .appContent :is(.tasksStats,.clientStats,.onboardingStats,.projectStats){
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+ }
+ .appContent :is(.tasksStats,.clientStats,.onboardingStats,.projectStats)>article{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:start;
+  min-height:0;gap:6px;padding:10px 12px;overflow-wrap:anywhere;
+ }
+ .appContent :is(.tasksStats,.clientStats,.onboardingStats,.projectStats)>article>span:first-child{width:30px;height:30px}
+ .appContent .taskWorkspaceHead{gap:6px;padding-inline:8px;flex-wrap:wrap}
+ .appContent .taskViewTabs button{font-size:11px;gap:4px;padding:12px 7px;min-height:44px}
+ .appContent .taskViewTabs button svg{width:13px;height:13px;flex:none}
+ .appContent .taskWorkspaceActions{margin-left:auto}
+}

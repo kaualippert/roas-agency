@@ -3,9 +3,12 @@
 .compactFilters .compactFiltersSearch{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:180px;height:40px;padding:0 10px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--muted)}
 .compactFilters .compactFiltersSearch svg{width:15px;height:15px;flex:none}
 .compactFilters .compactFiltersSearch input{width:100%;min-width:0;height:38px;padding:0;border:0;outline:none;background:transparent;color:var(--text);font:inherit;font-size:11px;box-shadow:none}
+.compactFiltersSearch input::-webkit-search-cancel-button{display:none}
+.compactFilters .compactFiltersSearchClear{display:grid;place-items:center;flex:none;min-width:28px;min-height:28px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}
+.compactFilters .compactFiltersSearchClear:hover{color:var(--text);background:color-mix(in srgb,var(--purple) 9%,var(--card))}
 .compactFilters .compactFiltersSearch:focus-within{border-color:var(--purple);box-shadow:0 0 0 2px color-mix(in srgb,var(--purple) 12%,transparent)}
 .compactFilters .compactFiltersMain>label:not(.compactFiltersSearch),.compactFilters .compactFiltersSecondary>label{display:grid;gap:4px;min-width:125px;flex:0 1 145px;max-width:none;height:auto;min-height:0;margin:0;padding:0;background:transparent;border:0}
-.compactFilters label>span{font-size:9px;color:var(--muted);font-weight:600}
+.compactFilters label>span{font-size:10px;color:var(--ds-text-secondary,var(--muted));font-weight:650}
 .compactFilters label select{width:100%;height:40px;min-width:0;border:1px solid var(--border);border-radius:9px;padding:0 9px;background:var(--card);color:var(--text);font:inherit;font-size:11px;box-shadow:none}
 .compactFilters .compactFiltersToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 10px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--muted);font:inherit;font-size:11px;white-space:nowrap;cursor:pointer}
 .compactFilters .compactFiltersToggle svg{width:15px;height:15px}
@@ -19,7 +22,7 @@
 .compactFilters .compactFiltersChips button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
 .compactFilters .compactFiltersChips svg{width:12px;height:12px;flex:none}
 .compactFilters .compactFiltersChips .compactFiltersClear{border-color:transparent;background:transparent;color:var(--muted)}
-.compactFilters .compactFiltersResult{font-size:10px;color:var(--muted)}
+.compactFilters .compactFiltersResult{font-size:11px;color:var(--ds-text-secondary,var(--muted));font-variant-numeric:tabular-nums}
 .compactFilters .crmStatusFilters,.compactFilters .tabs,.compactFilters .projectTabs{display:flex;flex-wrap:wrap;gap:3px;margin:0;padding:3px;border:1px solid var(--border);border-radius:9px;height:auto;min-height:40px;align-items:center;background:var(--card)}
 .compactFilters .crmStatusFilters button,.compactFilters .tabs button,.compactFilters .projectTabs button{padding:6px 9px;height:auto;min-height:30px;border:0;border-radius:6px;font-size:10px;background:transparent;color:var(--muted)}
 .compactFilters .crmStatusFilters button.active,.compactFilters .tabs button.active,.compactFilters .projectTabs button.active{background:color-mix(in srgb,var(--purple) 12%,var(--card));color:var(--purple);box-shadow:none}

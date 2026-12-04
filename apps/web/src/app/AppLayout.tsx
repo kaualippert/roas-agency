@@ -8,10 +8,16 @@ import {canAccessPath} from './access-control';
 import AppHeader,{type LayoutNotification} from './AppHeader';
 import Sidebar from './Sidebar';
 import './access-control.css';
+import './interface-refinement.css';
+
+const mobileQuery='(max-width: 800px)';
+const sidebarPreference='roas_sidebar_open';
+const sidebarChange='roas-sidebar-toggle';
 
 export default function AppLayout({children}:{children:React.ReactNode}){
  const location=useLocation();
- const [sidebarOpen,setSidebarOpen]=useState(()=>window.matchMedia('(min-width: 801px)').matches?(localStorage.getItem('roas_sidebar_open')!=='false'):false);
+ const [mobile,setMobile]=useState(()=>window.matchMedia(mobileQuery).matches);
+ const [sidebarOpen,setSidebarOpen]=useState(()=>!mobile&&localStorage.getItem(sidebarPreference)!=='false');
  const [team,setTeam]=useState<TeamMember[]>(()=>store.get('team',[]));
  const [access,setAccess]=useState<CurrentAccess|null>(()=>store.access());
  const [notifications,setNotifications]=useState<LayoutNotification[]>(()=>store.get('notifications',[]));
@@ -28,39 +34,40 @@ export default function AppLayout({children}:{children:React.ReactNode}){
   return()=>window.removeEventListener('roas-state-conflict',show);
  },[]);
  useEffect(()=>{
-  const desktop=window.matchMedia('(min-width: 801px)');
-  const saved=localStorage.getItem('roas_sidebar_open');
-  if(desktop.matches&&saved!==null)setSidebarOpen(saved==='true');
-  const listener=(event:Event)=>{if(desktop.matches)setSidebarOpen(Boolean((event as CustomEvent).detail))};
-  window.addEventListener('roas-sidebar-toggle',listener);
-  return()=>window.removeEventListener('roas-sidebar-toggle',listener);
+  const listener=(event:Event)=>{if(!window.matchMedia(mobileQuery).matches)setSidebarOpen(Boolean((event as CustomEvent).detail))};
+  window.addEventListener(sidebarChange,listener);
+  return()=>window.removeEventListener(sidebarChange,listener);
  },[]);
  useEffect(()=>{
-  const mobile=window.matchMedia('(max-width: 800px)');
-  const sync=(event:MediaQueryListEvent)=>setSidebarOpen(event.matches?false:localStorage.getItem('roas_sidebar_open')!=='false');
-  mobile.addEventListener('change',sync);
-  return()=>mobile.removeEventListener('change',sync);
+  const media=window.matchMedia(mobileQuery);
+  const sync=(event:MediaQueryListEvent)=>{setMobile(event.matches);setSidebarOpen(!event.matches&&localStorage.getItem(sidebarPreference)!=='false')};
+  media.addEventListener('change',sync);
+  return()=>media.removeEventListener('change',sync);
  },[]);
- useEffect(()=>{if(window.matchMedia('(max-width: 800px)').matches)setSidebarOpen(false)},[location.pathname]);
+ useEffect(()=>{if(window.matchMedia(mobileQuery).matches)setSidebarOpen(false)},[location.pathname]);
+ const mobileMenuOpen=mobile&&sidebarOpen;
  useEffect(()=>{
-  const mobile=window.matchMedia('(max-width: 800px)').matches;
-  document.body.classList.toggle('mobileNavOpen',mobile&&sidebarOpen);
-  const close=(event:KeyboardEvent)=>{if(event.key==='Escape'&&mobile)setSidebarOpen(false)};
-  window.addEventListener('keydown',close);
-  return()=>{document.body.classList.remove('mobileNavOpen');window.removeEventListener('keydown',close)};
- },[sidebarOpen]);
+  document.body.classList.toggle('mobileNavOpen',mobileMenuOpen);
+  return()=>document.body.classList.remove('mobileNavOpen');
+ },[mobileMenuOpen]);
  const email=auth.currentUser?.email?.toLowerCase();
  const member=access?.member||team.find(item=>item.status==='active'&&item.email.toLowerCase()===email);
  const verifiedAreas=access?.accessAreas;
  const allowed=canAccessPath(member||undefined,location.pathname,verifiedAreas);
- const closeMobileMenu=()=>{if(window.matchMedia('(max-width: 800px)').matches)setSidebarOpen(false)};
+ const closeMenu=()=>setSidebarOpen(false);
+ const toggleMenu=()=>{
+  const next=!sidebarOpen;
+  setSidebarOpen(next);
+  if(!mobile){localStorage.setItem(sidebarPreference,String(next));window.dispatchEvent(new CustomEvent(sidebarChange,{detail:next}))}
+ };
  return <>
-  <Sidebar open={sidebarOpen} member={member||undefined} accessAreas={verifiedAreas} onNavigate={closeMobileMenu}/>
-  {sidebarOpen&&<button className="sidebarBackdrop" type="button" aria-label="Fechar menu" onClick={()=>setSidebarOpen(false)}/>}
-  <div className={`shell ${sidebarOpen?'wide':'narrow'}`}>
-   <AppHeader onMenu={()=>setSidebarOpen(value=>!value)} member={member||undefined} accessAreas={verifiedAreas} notifications={notifications}/>
+  <a className="skipToAppContent" href="#app-content" hidden={mobileMenuOpen}>Pular para o conteúdo</a>
+  <Sidebar open={sidebarOpen} mobile={mobile} member={member||undefined} accessAreas={verifiedAreas} onClose={closeMenu}/>
+  {mobileMenuOpen&&<div className="sidebarBackdrop" aria-hidden="true" onClick={closeMenu}/>}
+  <div className={`shell ${sidebarOpen?'wide':'narrow'}`} inert={mobileMenuOpen}>
+   <AppHeader onMenu={toggleMenu} sidebarOpen={sidebarOpen} mobile={mobile} member={member||undefined} accessAreas={verifiedAreas} notifications={notifications}/>
    {syncConflict&&<div className="syncConflictNotice" role="alert"><span><b>Alteração concorrente</b>{syncConflict}</span><button type="button" onClick={()=>setSyncConflict('')} aria-label="Fechar aviso">×</button></div>}
-   {allowed?children:<AccessDenied member={member||undefined} accessAreas={verifiedAreas}/>}
+   <div id="app-content" className="appContent" tabIndex={-1}>{allowed?children:<AccessDenied member={member||undefined} accessAreas={verifiedAreas}/>}</div>
   </div>
  </>
 }

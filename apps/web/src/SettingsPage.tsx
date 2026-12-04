@@ -35,6 +35,11 @@ export default function SettingsPage(){
   const [generalSettings,setGeneralSettings]=useState<GeneralSettings>(loadGeneralSettings);
   const [agencyProfile,setAgencyProfile]=useState<AgencyProfile>(loadAgencyProfile);
   const [saved,setSaved]=useState<'general'|'agency'|null>(null);
+  useEffect(()=>{
+   const syncSidebar=()=>setSidebarOpen(localStorage.getItem('roas_sidebar_open')!=='false');
+   window.addEventListener('roas-sidebar-toggle',syncSidebar);
+   return()=>window.removeEventListener('roas-sidebar-toggle',syncSidebar);
+  },[]);
   useEffect(()=>{const media=window.matchMedia('(prefers-color-scheme: dark)');const apply=()=>applyThemePreference(theme,media.matches,agencyGradientColors,glassEffect);apply();const listener=()=>theme==='system'&&apply();media.addEventListener('change',listener);return()=>media.removeEventListener('change',listener)},[theme,agencyGradientColors,glassEffect]);
   const toggleGlassEffect=()=>{
    const next=!glassEnabled;
