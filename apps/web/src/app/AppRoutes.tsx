@@ -18,6 +18,7 @@ const css={
  auditHistory:()=>import('../audit-history.css'),
 };
 
+const SocialPage=lazy(()=>import('../SocialPage'));
 const DashboardPage=page([css.dashboard,css.dashboardCharts],()=>import('../DashboardPage'));
 const ClientsPage=page([css.clients],()=>import('../ClientsPageEnhanced'));
 const ClientHubPage=page([css.clientHub,css.clientFiles,css.clientHubActions,css.clientProcesses,css.clientMindMaps,css.clientMindMapsFreeform],()=>import('../ClientHubPage'));
@@ -52,6 +53,7 @@ export default function AppRoutes(){
   <Route path="/history" element={<AuditHistoryPage/>}/>
   <Route path="/marketing/dashboard" element={<MarketingDashboardPage/>}/>
   <Route path="/marketing/integrations" element={<MarketingIntegrationsPage/>}/>
+  <Route path="/marketing/social" element={<SocialPage/>}/>
   <Route path="/marketing/experiments" element={<MarketingExperimentsPage/>}/>
   <Route path="/marketing/reports" element={<ReportsPage/>}/>
   <Route path="/reports" element={<Navigate to="/marketing/reports" replace/>}/>

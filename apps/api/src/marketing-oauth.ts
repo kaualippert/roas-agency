@@ -107,6 +107,12 @@ async function exchangeMeta(code:string,createdBy:string){
  await saveConnection({id:crypto.randomUUID(),provider:'meta',externalUserId:user.id,accountName:user.name||'Conta Meta',accountEmail:user.email||'',accessToken:encryptSecret(token.access_token),expiresAt:token.expires_in?new Date(Date.now()+token.expires_in*1000).toISOString():undefined,scopes:['ads_read','business_management'],createdBy,createdAt:now,updatedAt:now});
 }
 
+export async function socialToken(id:string){
+ const connection=await connectionById(id);
+ if(connection.provider!=='meta')throw new HttpError(400,'Selecione uma conta Meta.');
+ return decryptSecret(connection.accessToken);
+}
+
 async function connectionById(id:string){
  const connection=await mongoose.connection.db!.collection<ConnectionDocument>(collectionName).findOne({id});
  if(!connection)throw new HttpError(404,'Conexão OAuth não encontrada.');
@@ -306,7 +312,7 @@ export function marketingOAuthRouter(){
   const access=response.locals.access as AccessContext;if(!access.isAdministrator)throw new HttpError(403,'Somente administradores podem conectar contas da agência.');
   const provider=request.params.provider as OAuthProvider;if(!['meta','google'].includes(provider))throw new HttpError(404,'Plataforma não encontrada.');requireConfigured(provider);
   const state=signOAuthState({provider,uid:access.uid,returnTo:allowedReturnPath,nonce:crypto.randomUUID(),expiresAt:Date.now()+10*60_000});
-  const url=provider==='google'?`https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({client_id:config.googleOauthClientId,redirect_uri:callbackUrl('google'),response_type:'code',scope:googleScopes.join(' '),access_type:'offline',prompt:'consent',include_granted_scopes:'true',state})}`:`https://www.facebook.com/${config.metaGraphApiVersion}/dialog/oauth?${new URLSearchParams({client_id:config.metaAppId,redirect_uri:callbackUrl('meta'),response_type:'code',scope:'ads_read,business_management',state})}`;
+  const url=provider==='google'?`https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({client_id:config.googleOauthClientId,redirect_uri:callbackUrl('google'),response_type:'code',scope:googleScopes.join(' '),access_type:'offline',prompt:'consent',include_granted_scopes:'true',state})}`:`https://www.facebook.com/${config.metaGraphApiVersion}/dialog/oauth?${new URLSearchParams({client_id:config.metaAppId,redirect_uri:callbackUrl('meta'),response_type:'code',scope:request.body?.social===true?'ads_read,business_management,pages_show_list,pages_read_engagement,pages_manage_posts,instagram_basic,instagram_content_publish':'ads_read,business_management',state})}`;
   response.json({url});
  }));
  router.get('/connections',asyncRoute(async(_request,response)=>{

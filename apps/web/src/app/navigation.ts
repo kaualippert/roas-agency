@@ -10,6 +10,7 @@ export const pageMeta:Record<string,PageMeta>={
  projects:{title:'Projetos',sub:'Acompanhe todos os projetos da sua agência em um só lugar.'},
  tasks:{title:'Tarefas',sub:'Organize, acompanhe e conclua todas as atividades da sua agência.'},
  crm:{title:'CRM',sub:'Gerencie o funil comercial e acompanhe sua prospecção.'},
+ 'marketing/social':{title:'ROAS Social',sub:'Publicações e aprovações dos clientes.'},
  'marketing/dashboard':{title:'Marketing',sub:'Visão consolidada das marcas, canais e integrações.'},
  'marketing/integrations':{title:'Integrações de marca',sub:'Vincule as contas de mídia e presença digital de cada cliente.'},
  'marketing/experiments':{title:'Experimentos',sub:'Planeje testes, acompanhe resultados e registre aprendizados de marketing.'},
@@ -30,7 +31,7 @@ export type NavGroup={label:string;items:NavItem[]};
 export const navGroups:NavGroup[]=[
  {label:'',items:[{path:'dashboard',label:'Dashboard',icon:House}]},
  {label:'GERAL',items:[{path:'clients',label:'Clientes',icon:Users},{path:'onboarding',label:'Onboarding',icon:ClipboardList},{path:'projects',label:'Projetos',icon:BriefcaseBusiness},{path:'tasks',label:'Tarefas',icon:ClipboardCheck},{path:'crm',label:'CRM',icon:Funnel}]},
- {label:'MARKETING',items:[{path:'marketing/dashboard',label:'Dashboard',icon:LayoutDashboard},{path:'marketing/integrations',label:'Integrações de marca',icon:PlugZap},{path:'marketing/experiments',label:'Experimentos',icon:FlaskConical},{path:'marketing/reports',label:'Relatórios',icon:ChartNoAxesColumn}]},
+ {label:'MARKETING',items:[{path:'marketing/dashboard',label:'Dashboard',icon:LayoutDashboard},{path:'marketing/social',label:'ROAS Social',icon:ClipboardList},{path:'marketing/integrations',label:'Integrações de marca',icon:PlugZap},{path:'marketing/experiments',label:'Experimentos',icon:FlaskConical},{path:'marketing/reports',label:'Relatórios',icon:ChartNoAxesColumn}]},
  {label:'FINANCEIRO',items:[{path:'finance',label:'Visão financeira',icon:ChartNoAxesCombined},{path:'invoices',label:'Faturamento',icon:ReceiptText},{path:'payments',label:'Pagamentos',icon:CreditCard}]},
  {label:'GESTÃO',items:[{path:'history',label:'Histórico de alterações',icon:History}]},
  {label:'CONFIGURAÇÕES',items:[{path:'team',label:'Equipe',icon:UsersRound},{path:'settings',label:'Configurações',icon:Settings}]},
