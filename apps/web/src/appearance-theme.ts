@@ -1,6 +1,7 @@
-export type ThemePreference='light'|'dark'|'all-black'|'agency-gradient'|'apple-glass'|'system';
+export type ThemePreference='premium'|'light'|'dark'|'all-black'|'agency-gradient'|'apple-glass'|'system';
 
 export const themeChoices:{value:ThemePreference;label:string;description:string}[]=[
+ {value:'premium',label:'ROAS Premium',description:'Grafite com destaques em coral e rosa'},
  {value:'light',label:'☀️ Tema claro',description:'Interface e menu claros'},
  {value:'dark',label:'🌙 Tema escuro',description:'Azul profundo e confortável'},
  {value:'all-black',label:'⬛ All Black',description:'Preto profundo de alto contraste'},
@@ -10,10 +11,12 @@ export const themeChoices:{value:ThemePreference;label:string;description:string
 ];
 
 export function normalizeThemePreference(value:string|null):ThemePreference{
+ if(value===null)return 'premium';
  return themeChoices.some(choice=>choice.value===value)?value as ThemePreference:'light';
 }
 
 export function resolveThemePreference(value:ThemePreference,prefersDark=false){
+ if(value==='premium')return {theme:'dark' as const,variant:'premium' as const};
  if(value==='all-black')return {theme:'dark' as const,variant:'all-black' as const};
  if(value==='agency-gradient')return {theme:'dark' as const,variant:'agency-gradient' as const};
  if(value==='apple-glass')return {theme:'light' as const,variant:'apple-glass' as const};

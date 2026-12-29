@@ -12,6 +12,7 @@ import {requireFirebaseAuth} from './auth.js';
 import {canAccessClient,canAccessStateKey,filterState,filterStateValue,requireAgencyAccess,scopeStateWrite,type AccessContext} from './access.js';
 import {invitationRouter} from './invitations.js';
 import {socialRouter} from './social.js';
+import {surveyRouter} from './surveys.js';
 import {marketingOAuthRouter} from './marketing-oauth.js';
 import {deleteClientData} from './client-deletion.js';
 import {appendAuditEvents,buildAuditEvents,listAuditEvents} from './audit-history.js';
@@ -147,6 +148,7 @@ export function createApp(){
   });
 
   app.use('/api/social',socialRouter());
+  app.use('/api/surveys',surveyRouter());
   app.use('/api/marketing',marketingOAuthRouter());
 
   app.use('/api/invitations',(_request,response,next)=>{

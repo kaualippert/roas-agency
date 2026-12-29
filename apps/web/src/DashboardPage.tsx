@@ -1,5 +1,8 @@
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import {AlertTriangle,ArrowRight,BriefcaseBusiness,CheckCircle2,CircleDollarSign,Clock3,Funnel,Target,TrendingUp,Users,WalletCards} from 'lucide-react';
+import {Link} from 'react-router-dom';
+import PremiumToday from './PremiumToday';
+import PortfolioMetrics from './PortfolioMetrics';
 import {store} from './storage';
 import {effectiveTaskStatus,isTaskOverdue} from './task-rules';
 import type {Client,Project,Task} from './types';
@@ -60,9 +63,14 @@ export default function DashboardPage(){
   ...tasks.filter(task=>task.status==='completed'&&dashboardDateInRange(task.updatedAt,range)).map(task=>({type:'task',title:'Tarefa concluída',detail:task.title,date:task.updatedAt})),
   ...receivedEntries.map(entry=>({type:'finance',title:'Pagamento recebido',detail:clients.find(client=>client.id===entry.clientId)?.companyName||'Cliente',date:entry.receivedAt})),
  ].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,6),[clients,tasks,receivedEntries,range]);
+ const premium=document.documentElement.dataset.themeVariant==='premium';
+ const revenuePanel=<section className="card dashboardRevenue"><DashboardTitle title="Receita e previsão" subtitle={`Movimentações financeiras — ${periods[period].label.toLowerCase()}`} action={<a href="/finance">Abrir financeiro <ArrowRight/></a>}/><div className="revenueHighlights"><span><i className="received"/><small>Recebido no período</small><b>{money(received)}</b></span><span><i className="forecast"/><small>Previsão recorrente atual</small><b>{money(mrr)}</b></span><span><i className="variable"/><small>Variáveis previstas no período</small><b>{money(variable)}</b></span></div><DeferredChart kind="revenue" data={revenueData}/></section>;
+ const goalPanel=<SalesGoalGauge goal={goal} result={goalResult} dashboard/>;
  return <main className="connectedDashboard">
-  <div className="dashboardToolbar"><div><h2>Visão geral da agência</h2><p>Indicadores atualizados com os dados reais de cada área.</p></div><label>Período<select value={period} onChange={event=>setPeriod(event.target.value as Period)}>{Object.entries(periods).map(([value,item])=><option key={value} value={value}>{item.label}</option>)}</select></label></div>
+  <div className="dashboardToolbar"><div><h2>Visão geral da agência</h2><p>Indicadores atualizados com os dados reais de cada área.</p></div><label>Período<select value={period} onChange={event=>setPeriod(event.target.value as Period)}>{Object.entries(periods).map(([value,item])=><option key={value} value={value}>{item.label}</option>)}</select></label>{premium&&<Link className="btn" to="/tasks?new=1">+ Nova tarefa</Link>}</div>
   <p className="dashboardReadingNote">O filtro altera os indicadores “Neste período”. Indicadores de “Estado atual” mostram a situação de hoje, independentemente do filtro.</p>
+  {premium&&<div className="premiumHero">{revenuePanel}{goalPanel}</div>}
+  <PortfolioMetrics clients={clients} entries={entries} mrr={mrr}/>
   <div className="dashboardMetricGroups">
    <section className="dashboardKpiGroup" aria-label="Resultados"><h3>Resultados</h3><div className="dashboardKpis">
     <DashboardKpi icon={<Funnel/>} label="Pipeline comercial" value={money(pipeline)} note={`${activeLeads.length} oportunidades`} scope="current" tone="purple" description="Soma do valor estimado das oportunidades que ainda não foram ganhas ou perdidas. Potencial comercial atual, não receita recebida."/>
@@ -77,10 +85,10 @@ export default function DashboardPage(){
     <DashboardKpi icon={<TrendingUp/>} label="Receita recorrente" value={money(mrr)} note={`${activeClients.length} contratos ativos`} scope="current" tone="blue" description="Soma das receitas mensais cadastradas dos clientes ativos. Previsão recorrente atual; não representa dinheiro recebido no período."/>
    </div></section>
   </div>
-  <p className="dashboardReadingNote">A meta comercial abaixo acompanha o mês atual e não muda com o filtro de período.</p>
-  <SalesGoalGauge goal={goal} result={goalResult} dashboard/>
+  {premium?<PremiumToday tasks={openTasks}/>:<p className="dashboardReadingNote">A meta comercial abaixo acompanha o mês atual e não muda com o filtro de período.</p>}
+  {!premium&&goalPanel}
   <div className="dashboardMainGrid">
-   <section className="card dashboardRevenue"><DashboardTitle title="Receita e previsão" subtitle={`Movimentações financeiras — ${periods[period].label.toLowerCase()}`} action={<a href="/finance">Abrir financeiro <ArrowRight/></a>}/><div className="revenueHighlights"><span><i className="received"/><small>Recebido no período</small><b>{money(received)}</b></span><span><i className="forecast"/><small>Previsão recorrente atual</small><b>{money(mrr)}</b></span><span><i className="variable"/><small>Variáveis previstas no período</small><b>{money(variable)}</b></span></div><DeferredChart kind="revenue" data={revenueData}/></section>
+   {!premium&&revenuePanel}
    <section className="card agencyPulse"><DashboardTitle title="Saúde da operação" subtitle="Tarefas no período · projetos e conversão no estado atual"/><Pulse label="Conclusão de tarefas no período" value={taskRate} icon={<CheckCircle2/>} tone="green"/><Pulse label="Progresso atual dos projetos" value={projectAverage} icon={<Target/>} tone="blue"/><Pulse label="Conversão comercial acumulada" value={conversion} icon={<Funnel/>} tone="purple"/><div className="attentionBox"><AlertTriangle/><div><b>{overdueTasks.length} tarefas atrasadas agora</b><span>Revise responsáveis e prazos prioritários.</span></div><a href="/tasks">Ver tarefas</a></div></section>
   </div>
   <div className="dashboardCharts">

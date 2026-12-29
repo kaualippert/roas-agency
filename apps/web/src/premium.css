@@ -1,0 +1,76 @@
+/* ROAS Premium: keep the existing sidebar, density controls and semantic status colors. */
+html[data-theme-variant="premium"] {
+ --ds-canvas:#0d0d10;--ds-surface:#18181c;--ds-surface-raised:#212126;--ds-surface-subtle:#141417;--ds-surface-hover:#27272d;
+ --ds-border:#303035;--ds-border-strong:#46464e;--ds-text:#f7f7f9;--ds-text-secondary:#d5d4dd;--ds-text-muted:#b1b0bc;
+ --card:var(--ds-surface);--panel:var(--ds-surface-subtle);--soft:var(--ds-surface-raised);--text:var(--ds-text);--border:var(--ds-border);--muted:var(--ds-text-muted);
+ --purple:#ff8590;--brand:#ff697a;--ds-brand-500:#ff637f;--ds-brand-600:#cb374f;--ds-brand-700:#ae244a;
+ --premium-accent:linear-gradient(110deg,#ff8058,#ff5068 55%,#ff42a6);
+ background:var(--ds-canvas);
+}
+html[data-theme-variant="premium"] body,html[data-theme-variant="premium"] body .app{background:var(--ds-canvas);color:var(--text)}
+html[data-theme-variant="premium"] .app {
+ & .sidebar,& .sidebar .sideTop,& .shell>header.appHeader{background:#111114;border-color:var(--border);box-shadow:none}
+ & .sidebar .navGroup>span{color:#a3a2ae;letter-spacing:.09em}
+ & .sidebar .navGroup a{color:#d6d5dd;border-radius:11px}
+ & .sidebar .navGroup a:hover{background:#242429;color:white}
+ & .sidebar .navGroup a.active{background:linear-gradient(100deg,#ff704524,#ff399616);box-shadow:inset 3px 0 #ff6473;color:#ff929a}
+ & .sidebar .navGroup a.active svg{color:#ff7586}
+ & :is(.card,.modal,.profileMenu,.reportPreview,.teamStats article,.reportStats article,.tasksStats>article,.projectStats>article,.clientStats>article,.dashboardKpis>article,.financeStats>article,.stat,.enhancedTaskCard,.leadCard,.itemCard,.detailBox,.taskDetailModal,.taskDescriptionBox,.taskRichEditor,.clientDetail,.projectDetail,.compactFilters,.kanbanCol,.marketingExperimentCard){background:var(--card);border-color:var(--border);box-shadow:none;color:var(--text)}
+ & :is(.enhancedKanbanColumn,.crmColumn,.editorialColumn,.marketingExperimentColumn,.taskDescriptionToolbar,.taskWorkspaceHead,.modalHead,thead th,.salesGoalStats span,.agencyBrandingEditor,.sidebarPreference,.sidebarPreview){background:var(--panel);border-color:var(--border)}
+ & :is(.lightKanban section>header,.lightKanban div>header,.btn.secondary,.filter,.tabs button,.viewTabs button,.themeChoices button,.settingsNav button,.taskFilterSelect,.taskSearch,.compactFiltersSearch,.dueDate,.tag){background:var(--soft);border-color:var(--border);color:var(--ds-text-secondary)}
+ & :is(input:not([type=checkbox],[type=radio],[type=color],[type=range],[type=file]),textarea,select){background-color:var(--panel);border-color:var(--ds-border-strong);color:var(--text)}
+ & :is(.compactFiltersSearch,.filter,.globalSearch) input{background:transparent}
+ & .btn:not(.secondary,.danger,.ghost){background:var(--premium-accent);color:#1b0911;border:0;box-shadow:none;font-weight:700;text-decoration:none}
+ & .btn:not(.secondary,.danger,.ghost):hover{filter:brightness(1.09)}
+ & :is(.tabs,.taskViewTabs,.viewTabs,.settingsNav,.themeChoices,.hubTabs) button.active{background:#ff66741c;color:#ff9caa;border-color:#ff687478}
+ & :is(.salesGoalAction,.pulseIcon.purple,.activityIcon,.metricScope.period){background:#ff587819;color:var(--purple);border-color:#ff66753b}
+ & .salesGoalTrack{stroke:#36363e}
+ & .salesGoalGauge line{stroke:#74747e}
+ & .salesGoalGaugeValue strong{font-size:clamp(26px,2.7vw,40px);letter-spacing:-.04em}
+ & .dashboardToolbar{gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+ & .dashboardToolbar>div{margin-right:auto}
+ & .dashboardToolbar h2{font-size:clamp(22px,2.4vw,34px);letter-spacing:-.035em}
+ & .dashboardToolbar label{display:flex;align-items:center;gap:8px;font-size:12px}
+ & .dashboardToolbar select{height:40px;margin:0}
+ & .dashboardToolbar .btn{min-height:40px}
+ & .premiumHero,& .premiumToday{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(325px,1fr);gap:18px;margin-bottom:18px}
+ & .premiumToday{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+ & .connectedDashboard .card{border:1px solid #343439;border-radius:16px;padding:clamp(16px,1.6vw,24px);min-width:0;background:linear-gradient(125deg,#1b1b20,#151518)}
+ & .premiumHero .dashboardSalesGoal{display:flex;flex-direction:column;justify-content:center;gap:12px;margin:0;text-align:center}
+ & .premiumHero .salesGoalGauge{order:-1;width:min(100%,290px);margin:auto}
+ & .premiumHero .salesGoalCopy{width:100%}
+ & .premiumHero .salesGoalEyebrow,& .premiumHero .salesGoalStats{justify-content:center}
+ & .premiumHero .salesGoalStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:10px}
+ & .premiumHero .salesGoalStats span{min-width:0;padding:7px 3px;overflow-wrap:anywhere}
+ & .premiumHero .salesGoalStats small{font-size:10px}
+ & .premiumHero .salesGoalAction{margin:10px auto 0;font-size:11px}
+ & .connectedTitle h3,& .premiumToday h3{font-size:18px;letter-spacing:-.025em}
+ & .connectedTitle p,& .connectedTitle a,& .premiumToday h3 a{font-size:12px}
+ & .revenueHighlights{flex-wrap:wrap;gap:14px;align-items:center}
+ & .revenueHighlights i.received{background:#ff5285}
+ & .revenueHighlights i.forecast{background:#b4b3c0}
+ & .revenueHighlights small{font-size:11px}
+ & .revenueHighlights b{font-size:14px}
+ & .revenueHighlights span:first-child b{font-size:clamp(21px,2.2vw,34px);letter-spacing:-.04em}
+ & .dashboardMainGrid{grid-template-columns:1fr}
+ & .dashboardMetricGroups .dashboardKpis>article{min-height:96px;background:linear-gradient(110deg,#1c1c21,#16161a)}
+ & .dashboardMetricGroups .dashboardKpiIcon{background:#ff78521b;color:#ff885e}
+ & .dashboardKpiGroup:nth-child(2) .dashboardKpiIcon{background:#ff457d18;color:#ff578d}
+ & .dashboardKpiGroup:nth-child(3) .dashboardKpiIcon{background:#ee45da18;color:#ee65db}
+ & .dashboardKpis strong{font-size:20px;white-space:normal;overflow-wrap:anywhere}
+ & .dashboardKpis small{font-size:12px}
+ & .dashboardKpis em{font-size:11px}
+ & .premiumToday h3,& .dailyItem,& .premiumToday h3 a{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0}
+ & .premiumToday h3 a{color:var(--purple);text-decoration:none}
+ & .premiumToday svg{width:16px;flex:none}
+ & .premiumToday p,& .dailyItem small{color:var(--muted)}
+ & .dailyItem{padding:12px 0;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)}
+ & .dailyItem span{flex:1;overflow-wrap:anywhere}
+ & .dailyItem small{display:block;margin-top:3px}
+ & .dailyItem time{padding:5px 8px;border-radius:6px;background:#2a2a31}
+ & .dailyItem:hover{color:var(--purple)}
+ & .dailyItem:last-child{border:0}
+ @media(max-width:1100px){& .premiumHero{grid-template-columns:1fr}& .dashboardMetricGroups{grid-template-columns:1fr}& .dashboardMetricGroups .dashboardKpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:620px){& .dashboardMetricGroups .dashboardKpis{grid-template-columns:1fr}& .dashboardToolbar>div{width:100%}& .dashboardToolbar{gap:8px}& .dashboardToolbar label{flex-wrap:wrap}& .premiumHero .salesGoalStats{grid-template-columns:1fr}& .connectedTitle{flex-wrap:wrap;gap:8px}}
+}
+html[data-theme-variant="premium"][data-glass-effect="on"] .app :is(.appHeader,.sidebar){background:#111114dc;backdrop-filter:blur(22px) saturate(145%)}

@@ -64,6 +64,7 @@ export async function mockRoasApi(page:Page,areas:AccessArea[]=['general','marke
 async function handleApi(route:Route,member:typeof admin,areas:AccessArea[],state:Record<string,unknown>){
  const request=route.request();
  const url=new URL(request.url()),path=url.pathname;
+ if(request.method()==='GET'&&path==='/api/surveys'){await route.fulfill({json:[]});return}
  if(request.method()==='GET'&&path==='/api/marketing/configuration'){
   await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({providers:{meta:{configured:true,missing:[]},google:{configured:true,missing:[]}},callbacks:{}})});return;
  }
