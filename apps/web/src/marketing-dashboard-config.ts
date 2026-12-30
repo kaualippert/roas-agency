@@ -20,6 +20,7 @@ export interface MarketingDashboardPreference{
  breakdownVisualizations?:Partial<Record<'age'|'gender'|'region'|'placement',BreakdownVisualization>>;
  analysisPanels?:MarketingAnalysisPanels;
  winningAdsWithResultsOnly?:boolean;
+ winningAdMetricIds?:MarketingMetricKey[];
  updatedAt:string;
 }
 
@@ -78,6 +79,11 @@ export const marketingMetricCatalog:Array<{id:MarketingMetricKey;label:string;de
 ];
 
 const metricIds=new Set(marketingMetricCatalog.map(metric=>metric.id));
+export const defaultWinningMetrics:MarketingMetricKey[]=['results','costPerResult','spend'];
+export function normalizeWinningMetrics(value:unknown):MarketingMetricKey[]{
+ const ids=Array.isArray(value)?[...new Set(value.filter((id):id is MarketingMetricKey=>metricIds.has(id)))].slice(0,4):[];
+ return ids.length?ids:[...defaultWinningMetrics];
+}
 export function normalizeMarketingAnalysisPanels(value:unknown):MarketingAnalysisPanels{
  const input=value&&typeof value==='object'?value as Partial<MarketingAnalysisPanels>:{};
  const normalize=(panel:MarketingAnalysisPanel)=>{
@@ -113,7 +119,7 @@ export function normalizeMarketingDashboardPreferences(value:unknown):MarketingD
   if(!item.clientId)return [];
   const rawViews=item.breakdownVisualizations&&typeof item.breakdownVisualizations==='object'?item.breakdownVisualizations as Record<string,unknown>:{};
   const breakdownVisualizations=Object.fromEntries(['age','gender','region','placement'].flatMap(id=>rawViews[id]==='table'||rawViews[id]==='bar'?[[id,rawViews[id]]]:[])) as MarketingDashboardPreference['breakdownVisualizations'];
-  return [{clientId:String(item.clientId),metricIds:normalizeMarketingMetricIds(item.metricIds),widgets:normalizeMarketingDashboardWidgets(item.widgets),performanceTable:normalizeMarketingPerformanceTable(item.performanceTable),pinnedBreakdowns:normalizePinnedBreakdowns(item.pinnedBreakdowns),breakdownVisualizations,analysisPanels:normalizeMarketingAnalysisPanels(item.analysisPanels),winningAdsWithResultsOnly:item.winningAdsWithResultsOnly!==false,updatedAt:String(item.updatedAt||'')}];
+  return [{clientId:String(item.clientId),metricIds:normalizeMarketingMetricIds(item.metricIds),widgets:normalizeMarketingDashboardWidgets(item.widgets),performanceTable:normalizeMarketingPerformanceTable(item.performanceTable),pinnedBreakdowns:normalizePinnedBreakdowns(item.pinnedBreakdowns),breakdownVisualizations,analysisPanels:normalizeMarketingAnalysisPanels(item.analysisPanels),winningAdMetricIds:item.winningAdMetricIds?.length?normalizeWinningMetrics(item.winningAdMetricIds):undefined,winningAdsWithResultsOnly:item.winningAdsWithResultsOnly!==false,updatedAt:String(item.updatedAt||'')}];
  });
 }
 

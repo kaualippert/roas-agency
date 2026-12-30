@@ -1,0 +1,12 @@
+.marketingWinningAds > header {flex-wrap:wrap}
+.marketingWinningAdInfo dl[data-size="4"],.marketingWinningAdInfo dl[data-size="2"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+.marketingWinningAdInfo dl[data-size="1"] {grid-template-columns:1fr}
+.marketingWinningAdInfo dl[data-size] dt,.marketingWinningAdInfo dl[data-size] dd {white-space:normal;overflow-wrap:anywhere}
+.marketingWinningAdInfo dl[data-size] dt {font-size:10px}
+.marketingWinningAdInfo dl[data-size] dd {font-size:12px}
+.winningEditor {display:grid;gap:16px;padding:20px}
+.winningEditor p {margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.winningField {display:grid;grid-template-columns:1fr auto;gap:6px;font-size:13px;min-width:0}
+.winningField small {color:var(--muted)}
+.winningField select {grid-column:1/-1;width:100%;min-width:0}
+.winningEditor .formActions {display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}
