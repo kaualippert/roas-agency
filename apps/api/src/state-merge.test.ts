@@ -2,6 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {mergeConcurrentState,StateConflictError} from './state-merge.js';
 
+test('geração simultânea não duplica nem reabre mensalidade recebida',()=>{
+ const pending={id:'client-finance-a-2026-02',source:'client',clientId:'a',dueDate:'2026-02-10',value:250,status:'pending'};
+ const received={...pending,status:'received',receivedAt:'2026-02-09'};
+ assert.deepEqual(mergeConcurrentState([],[received],[pending],'financial_entries'),[received]);
+ assert.throws(()=>mergeConcurrentState([],[received],[{...pending,value:300}],'financial_entries'),StateConflictError);
+});
+
 test('combina alterações concorrentes em registros diferentes',()=>{
   const base=[{id:'a',title:'A',status:'todo'},{id:'b',title:'B',status:'todo'}];
   const current=[{id:'a',title:'A',status:'done'},{id:'b',title:'B',status:'todo'}];

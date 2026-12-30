@@ -26,6 +26,39 @@ export const currentBillingDate=(paymentDay?:number,reference=new Date())=>{
   const now=reference,lastDay=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),day=Math.min(lastDay,Math.max(1,paymentDay||10));
   return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
 };
+function monthlyClientKey(entry:FinancialEntry){
+  if(entry.kind!=='recurring'||entry.projectId||entry.source==='project')return null;
+  return `client-finance-${entry.clientId}-${entry.dueDate.slice(0,7)}`;
+}
+
+export function duplicatesMonthlyCharge(entries:FinancialEntry[],candidate:FinancialEntry){
+  const key=monthlyClientKey(candidate);
+  return key!==null&&entries.some(entry=>monthlyClientKey(entry)===key&&(
+    entry.source==='client'||(entry.serviceId||'')===(candidate.serviceId||'')
+  ));
+}
+
+export function syncClientMonthlyEntries(entries:FinancialEntry[],clients:Client[],reference=new Date()){
+  const month=currentBillingDate(1,reference).slice(0,7);
+  // Uma recorrência manual da competência já representa o contrato, mesmo se paga.
+  const covered=new Set(entries.flatMap(entry=>[entry.id,monthlyClientKey(entry)]));
+  const additions:FinancialEntry[]=[],now=reference.toISOString();
+  for(const client of clients){
+    const id=`client-finance-${client.id}-${month}`;
+    if(!client.id||covered.has(id)||client.status!=='active'||!Number.isFinite(client.monthlyRevenue)||client.monthlyRevenue<=0)continue;
+    if(client.startDate&&client.startDate.slice(0,7)>month)continue;
+    const dueDate=currentBillingDate(client.paymentDay,reference);
+    const start=client.startDate?.slice(0,10);
+    additions.push({
+      id,clientId:client.id,source:'client',description:`Mensalidade · ${client.companyName}`,
+      kind:'recurring',value:client.monthlyRevenue,dueDate:start&&start>dueDate?start:dueDate,
+      status:'pending',notes:'',createdAt:now,updatedAt:now,
+    });
+    covered.add(id);
+  }
+  return additions.length?[...additions,...entries]:entries;
+}
+
 const pricingType=(project:Project)=>project.pricingType||'monthly';
 const projectValue=(project:Project)=>pricingType(project)==='variable'?(project.variableValue??project.monthlyValue):project.monthlyValue;
 const automaticId=(projectId:string)=>`project-finance-${projectId}`;

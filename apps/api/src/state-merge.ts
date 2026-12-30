@@ -21,6 +21,15 @@ function mergeRecordArray(base:unknown[],current:unknown[],incoming:unknown[],pa
   const baseMap=new Map(base.map(item=>[item.id,item])),currentMap=new Map(current.map(item=>[item.id,item])),incomingMap=new Map(incoming.map(item=>[item.id,item]));
   const ids=new Set([...incoming.map(item=>item.id),...current.map(item=>item.id),...base.map(item=>item.id)]),merged=new Map<string,unknown>();
   for(const id of ids){
+    // Duas abas podem gerar a mesma mensalidade antes da primeira gravação.
+    // Uma geração pendente nunca deve substituir uma baixa já persistida.
+    const existing=currentMap.get(id),addition=incomingMap.get(id);
+    if(path==='financial_entries'&&!baseMap.has(id)&&id.startsWith('client-finance-')&&
+       existing?.source==='client'&&addition?.source==='client'&&addition.status==='pending'&&
+       existing.clientId===addition.clientId&&existing.dueDate===addition.dueDate&&existing.value===addition.value){
+      merged.set(id,existing);
+      continue;
+    }
     const result=mergeSlot(baseMap.has(id),baseMap.get(id),currentMap.has(id),currentMap.get(id),incomingMap.has(id),incomingMap.get(id),`${path}[${id}]`);
     if(result.present)merged.set(id,result.value);
   }
